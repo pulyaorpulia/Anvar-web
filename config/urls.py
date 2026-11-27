@@ -28,4 +28,6 @@ urlpatterns = [
     path('', include('apps.core.urls')),
     path('projects/', include('apps.projects.urls')),
     path('favicon.ico', RedirectView.as_view(url=static('images/favicon.ico'), permanent=True)),
+    path('api/', include('apps.projects.api_urls')),
+    path('api/', include('apps.core.api_urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

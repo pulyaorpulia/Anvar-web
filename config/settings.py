@@ -44,9 +44,12 @@ INSTALLED_APPS = [
     'storages',
     'apps.core.apps.CoreConfig',
     'apps.projects.apps.ProjectsConfig',
+    'rest_framework',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware', # ENG TEPADA, CommonMiddleware'dan oldin
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -196,5 +199,15 @@ LOGGING = {
             'level': 'ERROR',
             'propagate': False,
         },
+    },
+}
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",   # Next.js lokal
+]
+
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES': {
+        'contact': '5/hour',
     },
 }
