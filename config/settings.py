@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'apps.projects.apps.ProjectsConfig',
     'rest_framework',
     'corsheaders',
+    'drf_spectacular'
 ]
 
 MIDDLEWARE = [
@@ -211,4 +212,12 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'contact': '5/hour',
     },
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Anvar Portfolio API',
+    'DESCRIPTION': 'Portfolio sayti uchun ochiq API',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
 }
