@@ -331,9 +331,9 @@
 }
 
 .related .project-card__title {
-    font-family: var(--serif);
+    font-family: 'Gilroy', sans-serif;
     font-size: 22px;
-    font-weight: 300;
+    font-weight: 700;
     color: var(--white);
     margin-bottom: 6px;
     transition: color 0.2s ease;
