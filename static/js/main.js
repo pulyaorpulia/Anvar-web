@@ -277,41 +277,48 @@ if (lbSources.length && lbTriggers.length) {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reduceMotion) return;
 
-    var glow = document.createElement('div');
-    glow.className = 'cursor-glow';
-    document.body.appendChild(glow);
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+        var strength = parseFloat(el.getAttribute('data-magnetic')) || 0.35;
+        var reach = 70;
+        var x = 0, y = 0, tx = 0, ty = 0, running = false;
 
-    var mouseX = 0, mouseY = 0, glowX = 0, glowY = 0, started = false;
-
-    document.addEventListener('mousemove', function (e) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!started) {
-            glowX = mouseX;
-            glowY = mouseY;
-            started = true;
-            glow.classList.add('is-visible');
+        function tick() {
+            x += (tx - x) * 0.18;
+            y += (ty - y) * 0.18;
+            el.style.translate = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+            if (Math.abs(tx - x) < 0.05 && Math.abs(ty - y) < 0.05 && tx === 0 && ty === 0) {
+                el.style.translate = '';
+                x = y = 0;
+                running = false;
+                return;
+            }
+            requestAnimationFrame(tick);
         }
-    });
 
-    (function loop() {
-        glowX += (mouseX - glowX) * 0.12;
-        glowY += (mouseY - glowY) * 0.12;
-        glow.style.transform = 'translate(' + glowX + 'px,' + glowY + 'px)';
-        requestAnimationFrame(loop);
-    })();
+        function start() {
+            if (!running) {
+                running = true;
+                requestAnimationFrame(tick);
+            }
+        }
 
-    document.addEventListener('mouseover', function (e) {
-        if (e.target.closest('a, button, [role="button"]')) glow.classList.add('is-hover');
-    });
-    document.addEventListener('mouseout', function (e) {
-        if (e.target.closest('a, button, [role="button"]')) glow.classList.remove('is-hover');
-    });
+        document.addEventListener('mousemove', function (e) {
+            var r = el.getBoundingClientRect();
+            var cx = r.left + r.width / 2 - x;
+            var cy = r.top + r.height / 2 - y;
+            var dx = e.clientX - cx;
+            var dy = e.clientY - cy;
+            var near = Math.abs(dx) < r.width / 2 + reach && Math.abs(dy) < r.height / 2 + reach;
 
-    document.documentElement.addEventListener('mouseleave', function () {
-        glow.classList.remove('is-visible');
-    });
-    document.documentElement.addEventListener('mouseenter', function () {
-        if (started) glow.classList.add('is-visible');
+            if (near) {
+                tx = dx * strength;
+                ty = dy * strength;
+                start();
+            } else if (tx !== 0 || ty !== 0) {
+                tx = 0;
+                ty = 0;
+                start();
+            }
+        });
     });
 })();
