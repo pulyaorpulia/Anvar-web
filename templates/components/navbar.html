@@ -12,11 +12,10 @@
         </a>
 
         <nav class="navbar__nav" id="navMenu">
-            <a href="{% url 'home' %}" class="navbar__link {% if request.resolver_match.url_name == 'home' %}navbar__link--active{% endif %}">Bosh sahifa</a>
-            <a href="{% url 'project_list' %}" class="navbar__link {% if request.resolver_match.url_name == 'project_list' %}navbar__link--active{% endif %}">Loyihalar</a>
-            <a href="{% url 'about' %}" class="navbar__link {% if request.resolver_match.url_name == 'about' %}navbar__link--active{% endif %}">Haqimda</a>
-            <a href="{% url 'contact' %}" class="navbar__link btn btn--gold">Bog'lanish</a>
-            <a href="..." class="..." data-magnetic>BOG'LANISH</a>
+            <a href="{% url 'home' %}" class="navbar__link {% if request.resolver_match.url_name == 'home' %}navbar__link--active{% endif %}" data-magnetic>Bosh sahifa</a>
+            <a href="{% url 'project_list' %}" class="navbar__link {% if request.resolver_match.url_name == 'project_list' %}navbar__link--active{% endif %}" data-magnetic>Loyihalar</a>
+            <a href="{% url 'about' %}" class="navbar__link {% if request.resolver_match.url_name == 'about' %}navbar__link--active{% endif %}" data-magnetic>Haqimda</a>
+            <a href="{% url 'contact' %}" class="navbar__link btn btn--gold" data-magnetic>Bog'lanish</a>
         </nav>
 
         <button class="navbar__burger" id="burgerBtn" aria-label="Menyu">
