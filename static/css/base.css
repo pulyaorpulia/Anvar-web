@@ -81,9 +81,10 @@
     box-sizing: border-box;
 }
 
-html {
+/*html {
     scroll-behavior: smooth;
 }
+*/
 
 body {
     font-family: var(--sans);
@@ -385,4 +386,17 @@ h1 em, h2 em, h3 em,
     .cursor-ring {
         display: none;
     }
+}
+
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
 }

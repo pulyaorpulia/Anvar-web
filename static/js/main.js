@@ -1,3 +1,34 @@
+(function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || typeof Lenis === 'undefined') return;
+
+    var lenis = new Lenis({
+        duration: 1.2,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // #havola bosilganda silliq o'tish
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var id = a.getAttribute('href');
+            if (id.length > 1 && document.querySelector(id)) {
+                e.preventDefault();
+                lenis.scrollTo(id, { offset: -80 });
+            }
+        });
+    });
+
+    window.lenis = lenis;
+})();
+
+
 document.addEventListener('DOMContentLoaded', function () {
 
     const navbar = document.querySelector('.navbar');
