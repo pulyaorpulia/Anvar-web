@@ -223,7 +223,7 @@
 .detail-gallery__item {
     width: 100%;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: 0px;
 }
 
 .detail-gallery__item img {
