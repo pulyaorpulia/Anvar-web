@@ -239,3 +239,64 @@ if (lbSources.length && lbTriggers.length) {
         if (e.key === 'ArrowRight' && lbIndex < lbSources.length - 1) lbShow(lbIndex + 1);
     });
 }
+
+
+(function () {
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer || reduceMotion) return;
+
+    var dot = document.createElement('div');
+    var ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    var mouseX = 0, mouseY = 0;
+    var ringX = 0, ringY = 0;
+    var started = false;
+
+    document.addEventListener('mousemove', function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px)';
+        if (!started) {
+            ringX = mouseX;
+            ringY = mouseY;
+            started = true;
+            document.documentElement.classList.add('has-custom-cursor');
+        }
+    });
+
+    function loop() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px)';
+        requestAnimationFrame(loop);
+    }
+    loop();
+
+    document.addEventListener('mouseover', function (e) {
+        if (e.target.closest('a, button, input, textarea, select, [role="button"]')) {
+            ring.classList.add('is-hover');
+        }
+    });
+    document.addEventListener('mouseout', function (e) {
+        if (e.target.closest('a, button, input, textarea, select, [role="button"]')) {
+            ring.classList.remove('is-hover');
+        }
+    });
+
+    document.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
+    document.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
+
+    document.addEventListener('mouseleave', function () {
+        dot.style.opacity = 0;
+        ring.style.opacity = 0;
+    });
+    document.addEventListener('mouseenter', function () {
+        dot.style.opacity = '';
+        ring.style.opacity = '';
+    });
+})();
