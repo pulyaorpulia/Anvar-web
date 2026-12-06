@@ -325,68 +325,6 @@ h1 em, h2 em, h3 em,
 }
 
 
-/* Maxsus kursor */
-.cursor-dot,
-.cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.cursor-dot {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    background: var(--gold);
-}
-
-.cursor-ring {
-    width: 36px;
-    height: 36px;
-    margin: -18px 0 0 -18px;
-    border: 1.5px solid var(--gold);
-    transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease,
-                margin 0.25s ease, background-color 0.25s ease;
-}
-
-.has-custom-cursor .cursor-dot,
-.has-custom-cursor .cursor-ring {
-    opacity: 1;
-}
-
-.has-custom-cursor,
-.has-custom-cursor a,
-.has-custom-cursor button {
-    cursor: none;
-}
-
-/* Havola yoki tugma ustida */
-.cursor-ring.is-hover {
-    width: 60px;
-    height: 60px;
-    margin: -30px 0 0 -30px;
-    background-color: rgba(0, 198, 99, 0.12);
-}
-
-/* Bosilganda */
-.cursor-ring.is-down {
-    width: 26px;
-    height: 26px;
-    margin: -13px 0 0 -13px;
-}
-
-/* Telefon va planshetlarda o'chiriladi */
-@media (hover: none), (pointer: coarse) {
-    .cursor-dot,
-    .cursor-ring {
-        display: none;
-    }
-}
 
 html.lenis, html.lenis body {
     height: auto;
@@ -399,4 +337,43 @@ html.lenis, html.lenis body {
 }
 .lenis.lenis-stopped {
     overflow: hidden;
+}
+
+/* Yorug'lik dog'i */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 420px;
+    height: 420px;
+    margin: -210px 0 0 -210px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    background: radial-gradient(
+        circle,
+        rgba(0, 198, 99, 0.22) 0%,
+        rgba(0, 198, 99, 0.10) 35%,
+        rgba(0, 198, 99, 0) 70%
+    );
+    transition: opacity 0.4s ease, width 0.35s ease, height 0.35s ease, margin 0.35s ease;
+    will-change: transform;
+}
+
+.cursor-glow.is-visible {
+    opacity: 1;
+}
+
+/* Havola yoki tugma ustida nur kengayadi */
+.cursor-glow.is-hover {
+    width: 560px;
+    height: 560px;
+    margin: -280px 0 0 -280px;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
 }

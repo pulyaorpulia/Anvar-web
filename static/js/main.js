@@ -277,57 +277,41 @@ if (lbSources.length && lbTriggers.length) {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reduceMotion) return;
 
-    var dot = document.createElement('div');
-    var ring = document.createElement('div');
-    dot.className = 'cursor-dot';
-    ring.className = 'cursor-ring';
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    document.body.appendChild(glow);
 
-    var mouseX = 0, mouseY = 0;
-    var ringX = 0, ringY = 0;
-    var started = false;
+    var mouseX = 0, mouseY = 0, glowX = 0, glowY = 0, started = false;
 
     document.addEventListener('mousemove', function (e) {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        dot.style.transform = 'translate(' + mouseX + 'px,' + mouseY + 'px)';
         if (!started) {
-            ringX = mouseX;
-            ringY = mouseY;
+            glowX = mouseX;
+            glowY = mouseY;
             started = true;
-            document.documentElement.classList.add('has-custom-cursor');
+            glow.classList.add('is-visible');
         }
     });
 
-    function loop() {
-        ringX += (mouseX - ringX) * 0.18;
-        ringY += (mouseY - ringY) * 0.18;
-        ring.style.transform = 'translate(' + ringX + 'px,' + ringY + 'px)';
+    (function loop() {
+        glowX += (mouseX - glowX) * 0.12;
+        glowY += (mouseY - glowY) * 0.12;
+        glow.style.transform = 'translate(' + glowX + 'px,' + glowY + 'px)';
         requestAnimationFrame(loop);
-    }
-    loop();
+    })();
 
     document.addEventListener('mouseover', function (e) {
-        if (e.target.closest('a, button, input, textarea, select, [role="button"]')) {
-            ring.classList.add('is-hover');
-        }
+        if (e.target.closest('a, button, [role="button"]')) glow.classList.add('is-hover');
     });
     document.addEventListener('mouseout', function (e) {
-        if (e.target.closest('a, button, input, textarea, select, [role="button"]')) {
-            ring.classList.remove('is-hover');
-        }
+        if (e.target.closest('a, button, [role="button"]')) glow.classList.remove('is-hover');
     });
 
-    document.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
-    document.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
-
-    document.addEventListener('mouseleave', function () {
-        dot.style.opacity = 0;
-        ring.style.opacity = 0;
+    document.documentElement.addEventListener('mouseleave', function () {
+        glow.classList.remove('is-visible');
     });
-    document.addEventListener('mouseenter', function () {
-        dot.style.opacity = '';
-        ring.style.opacity = '';
+    document.documentElement.addEventListener('mouseenter', function () {
+        if (started) glow.classList.add('is-visible');
     });
 })();
