@@ -39,6 +39,11 @@ class Project(models.Model):
     image = models.ImageField(upload_to='projects/', verbose_name="Asosiy rasm")
     is_featured = models.BooleanField(default=False, verbose_name="Bosh sahifada ko'rsatish")
     created_at = models.DateTimeField(auto_now_add=True)
+    duration = models.PositiveIntegerField(
+        "Muddat (kun)",
+        default=1,
+        help_text="Nechi kunda tayyor bo'lgan bqn"
+    )
 
     def save(self, *args, **kwargs):
         if not self.slug:
