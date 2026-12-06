@@ -45,7 +45,7 @@
     {% endif %}
 </div>
             </div>
-            <div class="hero__visual">
+            <!--<div class="hero__visual">
                 <div class="hero__img-wrap">
                     {% if settings.hero_image %}
                     <img src="{{ settings.hero_image.url }}" alt="Anvar">
@@ -53,7 +53,21 @@
                     <div class="hero__img-placeholder"></div>
                     {% endif %}
                 </div>
-            </div>
+            </div>-->
+            <div class="hero__visual">
+    <div class="hero__img-wrap">
+        {% if settings.hero_video %}
+        <video autoplay muted loop playsinline preload="auto"
+               poster="{% if settings.hero_image %}{{ settings.hero_image.url }}{% endif %}">
+            <source src="{{ settings.hero_video.url }}" type="video/mp4">
+        </video>
+        {% elif settings.hero_image %}
+        <img src="{{ settings.hero_image.url }}" alt="Anvar">
+        {% else %}
+        <div class="hero__img-placeholder"></div>
+        {% endif %}
+    </div>
+</div>
         </div>
     </div>
 </section>

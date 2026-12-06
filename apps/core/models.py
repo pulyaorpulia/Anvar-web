@@ -18,6 +18,11 @@ class SiteSettings(models.Model):
     demo_video = models.FileField(upload_to='videos/', blank=True, null=True, verbose_name="Demo video")
     icon_image = models.FileField(upload_to='services/', blank=True, null=True,
                                   verbose_name='Ikonka rasmi')
+    hero_video = models.FileField(
+        upload_to='hero/',
+        blank=True,
+        null=True,
+    )
 
     class Meta:
         verbose_name = "Sayt sozlamalari"
