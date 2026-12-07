@@ -363,7 +363,7 @@
                         <div class="team__card-overlay">
                             <div class="team__card-overlay-inner">
                                 <span class="team__overlay-role">{{ member.role }}</span>
-                                <a href="{% url 'contact' %}" class="team__overlay-cta" data-magnetic>Bog'lanish →</a>
+                                <a href="{% url 'contact' %}" class="team__overlay-cta">Bog'lanish →</a>
                             </div>
                         </div>
                     </div>
@@ -440,7 +440,7 @@
     <div class="container">
         <div class="partners__bottom">
             <p class="partners__cta-text">Siz ham hamkorlarimiz qatoriga qo'shiling.</p>
-            <a href="{% url 'contact' %}" class="btn btn--gold" data-magnetic>Hamkorlik qilish →</a>
+            <a href="{% url 'contact' %}" class="btn btn--gold">Hamkorlik qilish →</a>
         </div>
     </div>
 </section>
@@ -455,9 +455,9 @@
             <span class="label">Loyiha boshlaylikmi?</span>
             <h2 class="cta__title">G'oyangiz bormi?<br><em>Uni hayotga tatbiq etamiz.</em></h2>
             <div class="cta__actions">
-                <a href="{% url 'contact' %}" class="btn btn--filled" data-magnetic>Murojaat qilish</a>
+                <a href="{% url 'contact' %}" class="btn btn--filled">Murojaat qilish</a>
                 {% if settings.phone %}
-                <a href="tel:{{ settings.phone }}" class="btn btn--gold" data-magnetic>{{ settings.phone }}</a>
+                <a href="tel:{{ settings.phone }}" class="btn btn--gold">{{ settings.phone }}</a>
                 {% endif %}
             </div>
         </div>
