@@ -22,16 +22,71 @@
 <section class="filter">
     <div class="container">
         <div class="filter__inner">
+
             <a href="{% url 'project_list' %}"
-               class="filter__btn {% if not current_category %}filter__btn--active{% endif %}">
-                Barchasi
+               class="filter__btn {% if not current_category %}filter__btn--active{% endif %}"
+               style="--i: 0" {% if not current_category %}aria-current="page"{% endif %}>
+                <span class="filter__icon">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <g class="ic__grid">
+                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+                            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+                            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+                            <rect class="ic__acc" x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+                        </g>
+                    </svg>
+                </span>
+                <span class="filter__label">Barchasi</span>
             </a>
+
             {% for value, display in categories %}
             <a href="?category={{ value }}"
-               class="filter__btn {% if current_category == value %}filter__btn--active{% endif %}">
-                {{ display }}
+               class="filter__btn {% if current_category == value %}filter__btn--active{% endif %}"
+               style="--i: {{ forloop.counter }}" {% if current_category == value %}aria-current="page"{% endif %}>
+                <span class="filter__icon">
+
+                    {% if value == 'logo' %}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="ic__draw" pathLength="100" d="M4 17C6 5 12 5 12 12S18 19 20 7"/>
+                        <rect class="ic__pt" x="2.5" y="15.5" width="3" height="3"/>
+                        <rect class="ic__pt" x="18.5" y="5.5" width="3" height="3"/>
+                    </svg>
+
+                    {% elif value == 'branding' %}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle class="ic__c1" cx="8" cy="9" r="4.5"/>
+                        <circle class="ic__c2" cx="16" cy="9" r="4.5"/>
+                        <circle class="ic__c3 ic__acc" cx="12" cy="16" r="4.5"/>
+                    </svg>
+
+                    {% elif value == 'packaging' %}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v8.5L12 21l8-3.5V9"/>
+                        <path d="M12 12.5V21"/>
+                        <path class="ic__lid ic__acc" d="M4 9l8-3.5L20 9l-8 3.5z"/>
+                    </svg>
+
+                    {% elif value == 'presentation' %}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3.5" width="18" height="13" rx="2"/>
+                        <path d="M12 16.5V20M8 20h8"/>
+                        <rect class="ic__bar b1" x="6.5" y="9" width="2.6" height="4" rx=".6" fill="currentColor" stroke="none"/>
+                        <rect class="ic__bar b2 ic__acc" x="10.7" y="7" width="2.6" height="6" rx=".6" stroke="none"/>
+                        <rect class="ic__bar b3" x="14.9" y="8" width="2.6" height="5" rx=".6" fill="currentColor" stroke="none"/>
+                    </svg>
+
+                    {% else %}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="ic__spark ic__acc" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>
+                        <path d="M19 16v4M17 18h4"/>
+                    </svg>
+                    {% endif %}
+
+                </span>
+                <span class="filter__label">{{ display }}</span>
             </a>
             {% endfor %}
+
         </div>
     </div>
 </section>
@@ -80,5 +135,10 @@
         </div>
     </div>
 </section>
+
+<script>
+    var activeBtn = document.querySelector('.filter__btn--active');
+    if (activeBtn) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+</script>
 
 {% endblock %}

@@ -1,34 +1,231 @@
 /* FILTER */
 .filter {
-    padding: 1rem 0;
+    padding: 1.25rem 0;
     border-bottom: 0.5px solid var(--gray-lt);
 }
 
 .filter__inner {
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 10px;
 }
 
 .filter__btn {
-    padding: 8px 20px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 0 22px 0 14px;
+    border: 1px solid var(--gray-lt);
+    border-radius: 100px;
+    background: var(--white);
     color: var(--gray);
-    border: 0.5px solid var(--gray-lt);
-    transition: all 0.2s ease;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    scroll-snap-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease, border-color 0.25s ease,
+                background-color 0.25s ease, translate 0.25s ease;
+    animation: chipIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Hoverda chapdan yashil to'lqin */
+.filter__btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    opacity: 0.09;
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+}
+
+.filter__icon,
+.filter__label {
+    position: relative;
 }
 
 .filter__btn:hover {
     color: var(--black);
-    border-color: var(--black);
+    border-color: var(--gold);
+    translate: 0 -2px;
 }
 
-.filter__btn--active {
+.filter__btn:hover::before {
+    transform: translateX(0);
+}
+
+.filter__btn:active {
+    scale: 0.97;
+}
+
+.filter__btn--active,
+.filter__btn--active:hover {
     background: var(--black);
     color: var(--cream);
     border-color: var(--black);
+}
+
+.filter__btn--active::before {
+    display: none;
+}
+
+.filter__icon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+}
+
+.filter__btn--active .filter__icon {
+    animation: icFloat 2.4s ease-in-out infinite;
+}
+
+/* SVG belgilar */
+.ic {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.ic * {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ic .ic__acc {
+    stroke: var(--gold);
+    fill: var(--gold);
+}
+
+/* Barchasi: kataklar aylanadi */
+.ic__grid {
+    transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.filter__btn:hover .ic__grid,
+.filter__btn--active .ic__grid {
+    transform: rotate(90deg);
+}
+
+/* Logotip: chiziq chiziladi, nuqtalar kattalashadi */
+.ic__draw {
+    stroke-dasharray: 100;
+}
+.filter__btn:hover .ic__draw {
+    animation: icDraw 0.7s ease;
+}
+.ic .ic__pt {
+    fill: var(--gold);
+    stroke: var(--gold);
+    transition: transform 0.3s ease;
+}
+.filter__btn:hover .ic__pt,
+.filter__btn--active .ic__pt {
+    transform: scale(1.4);
+}
+
+/* Brending: ranglar ochiladi */
+.ic__c1, .ic__c2, .ic__c3 {
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ic__c1 { transform: translate(2px, 1.5px); }
+.ic__c2 { transform: translate(-2px, 1.5px); }
+.ic__c3 { transform: translate(0, -2px); }
+.filter__btn:hover .ic__c1,
+.filter__btn:hover .ic__c2,
+.filter__btn:hover .ic__c3,
+.filter__btn--active .ic__c1,
+.filter__btn--active .ic__c2,
+.filter__btn--active .ic__c3 {
+    transform: translate(0, 0);
+}
+
+/* Packaging: qopqoq ochiladi */
+.ic__lid {
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.filter__btn:hover .ic__lid,
+.filter__btn--active .ic__lid {
+    transform: translateY(-3.5px);
+}
+
+/* Prezentatsiya: ustunlar o'sadi */
+.ic .ic__bar {
+    transform: scaleY(0.35);
+    transform-origin: 50% 100%;
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ic .ic__bar.b2 { transition-delay: 0.06s; }
+.ic .ic__bar.b3 { transition-delay: 0.12s; }
+.filter__btn:hover .ic__bar,
+.filter__btn--active .ic__bar {
+    transform: scaleY(1);
+}
+
+/* Boshqa: yulduzcha */
+.ic__spark {
+    transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.filter__btn:hover .ic__spark,
+.filter__btn--active .ic__spark {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Animatsiyalar */
+@keyframes chipIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes icDraw {
+    from { stroke-dashoffset: 100; }
+    to   { stroke-dashoffset: 0; }
+}
+@keyframes icFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2px); }
+}
+
+/* Telefon: bir qatorda suriladigan tugmalar */
+@media (max-width: 767px) {
+    .filter__inner {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -16px;
+        padding: 8px 16px 10px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+    }
+    .filter__inner::-webkit-scrollbar {
+        display: none;
+    }
+    .filter__btn {
+        min-height: 44px;
+        padding: 0 18px 0 12px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter__btn,
+    .filter__btn *,
+    .filter__icon {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 /* PROJECTS */
