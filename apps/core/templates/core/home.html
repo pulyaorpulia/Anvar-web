@@ -24,22 +24,22 @@
                 </p>
                 <div class="hero__socials">
     {% if settings.phone %}
-    <a href="tel:{{ settings.phone }}" class="hero__social-btn" title="Qo'ng'iroq" data-magnetic="0.4">
+    <a href="tel:{{ settings.phone }}" class="hero__social-btn" title="Qo'ng'iroq" data-magnetic="0.1">
         <img src="{% static 'images/social-icons/call.svg' %}" alt="Telefon">
     </a>
     {% endif %}
     {% if settings.telegram %}
-    <a href="{{ settings.telegram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Telegram" data-magnetic="0.2">
+    <a href="{{ settings.telegram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Telegram" data-magnetic="0.1">
         <img src="{% static 'images/social-icons/telegram.svg' %}" alt="Telegram">
     </a>
     {% endif %}
     {% if settings.instagram %}
-    <a href="{{ settings.instagram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Instagram" data-magnetic="0.2">
+    <a href="{{ settings.instagram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Instagram" data-magnetic="0.1">
         <img src="{% static 'images/social-icons/instagram.svg' %}" alt="Instagram">
     </a>
     {% endif %}
     {% if settings.email %}
-    <a href="mailto:{{ settings.email }}" class="hero__social-btn" title="Email" data-magnetic="0.2">
+    <a href="mailto:{{ settings.email }}" class="hero__social-btn" title="Email" data-magnetic="0.1">
         <img src="{% static 'images/social-icons/mail.svg' %}" alt="Email">
     </a>
     {% endif %}
