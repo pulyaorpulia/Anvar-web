@@ -29,17 +29,17 @@
     </a>
     {% endif %}
     {% if settings.telegram %}
-    <a href="{{ settings.telegram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Telegram" data-magnetic="0.4">
+    <a href="{{ settings.telegram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Telegram" data-magnetic="0.2">
         <img src="{% static 'images/social-icons/telegram.svg' %}" alt="Telegram">
     </a>
     {% endif %}
     {% if settings.instagram %}
-    <a href="{{ settings.instagram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Instagram" data-magnetic="0.4">
+    <a href="{{ settings.instagram }}" target="_blank" rel="noopener" class="hero__social-btn" title="Instagram" data-magnetic="0.2">
         <img src="{% static 'images/social-icons/instagram.svg' %}" alt="Instagram">
     </a>
     {% endif %}
     {% if settings.email %}
-    <a href="mailto:{{ settings.email }}" class="hero__social-btn" title="Email" data-magnetic="0.4">
+    <a href="mailto:{{ settings.email }}" class="hero__social-btn" title="Email" data-magnetic="0.2">
         <img src="{% static 'images/social-icons/mail.svg' %}" alt="Email">
     </a>
     {% endif %}
@@ -147,7 +147,7 @@
 
         <div class="featured__grid">
             {% for project in featured_projects %}
-            <a href="{% url 'project_detail' project.slug %}" class="project-card" data-magnetic>
+            <a href="{% url 'project_detail' project.slug %}" class="project-card">
                 <div class="project-card__img-wrap">
                     {% if project.image %}
                     <img src="{{ project.image.url }}" alt="{{ project.title }}">
@@ -168,7 +168,7 @@
         </div>
 
         <div class="featured__more">
-            <a href="{% url 'project_list' %}" class="btn" data-magnetic>Barcha loyihalar</a>
+            <a href="{% url 'project_list' %}" class="btn">Barcha loyihalar</a>
         </div>
     </div>
 </section>
@@ -201,7 +201,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">{{ service.description }}</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -218,7 +218,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Brendingizning yuzini yaratamiz — oddiy, esda qoladigan va professional. Har bir logotip — mijozning qadriyatlari va maqsadini aks ettiradi.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -237,7 +237,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">To'liq korporativ uslub: ranglar, shriftlar, logotip va brand guide. Brendingiz barcha platformalarda bir xil va professional ko'rinadi.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -255,7 +255,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Mahsulot qadoqlovini mijozni jalb qiladigan darajada chiroyli qilamiz. Do'kon javonida birinchi ko'zga tashlanadigan dizayn.</p>
-                    <a href="{% url 'contact' %}" class="service__cta"data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -273,7 +273,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Biznes prezentatsiyalar — g'oyangizni professional ko'rinishda taqdim etamiz Investorlar va mijozlarni ishontiruvchi vizual taqdimot.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -291,7 +291,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Instagram, Telegram va boshqa platformalar uchun professional post, story va banner dizaynlari. Brendingiz ijtimoiy tarmoqlarda ham ajralib turadi.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -309,7 +309,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Brendingiz uchun to'liq qo'llanma — ranglar, shriftlar, logotip qoidalari va ulardan foydalanish standartlari. Har qanday dizayner sizning brendingizni to'g'ri ifodalay oladi.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
@@ -327,7 +327,7 @@
                 </div>
                 <div class="service__row-right">
                     <p class="service__desc">Dasturiy mahsulotlar, mobil ilovalar va veb-saytlar uchun UI/UX dizayn. Texnologiya va estetikani birlashtirgan yechimlar.</p>
-                    <a href="{% url 'contact' %}" class="service__cta" data-magnetic>Buyurtma qilish →</a>
+                    <a href="{% url 'contact' %}" class="service__cta">Buyurtma qilish →</a>
                 </div>
                 <div class="service__line"></div>
             </div>
