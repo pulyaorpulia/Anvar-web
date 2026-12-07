@@ -47,10 +47,13 @@
 
                     {% if value == 'logo' %}
                     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-                        <path class="ic__draw" pathLength="100" d="M4 17C6 5 12 5 12 12S18 19 20 7"/>
-                        <rect class="ic__pt" x="2.5" y="15.5" width="3" height="3"/>
-                        <rect class="ic__pt" x="18.5" y="5.5" width="3" height="3"/>
-                    </svg>
+    <path class="ic__draw ic__sw" pathLength="100" d="M4.5 21.5C8 19.5 11 23.5 14 21.5S18 20.5 19.5 21.5"/>
+    <g class="ic__nib">
+        <path d="M12 18.5L6 11 8 4H16L18 11Z"/>
+        <path d="M12 18.5V12.5"/>
+        <circle class="ic__acc" cx="12" cy="11" r="1.6"/>
+    </g>
+</svg>
 
                     {% elif value == 'branding' %}
                     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
@@ -137,8 +140,42 @@
 </section>
 
 <script>
-    var activeBtn = document.querySelector('.filter__btn--active');
-    if (activeBtn) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+(function () {
+    var el = document.querySelector('.filter__inner');
+    if (!el) return;
+
+    function update() {
+        var max = el.scrollWidth - el.clientWidth;
+        el.classList.toggle('can-left', el.scrollLeft > 4);
+        el.classList.toggle('can-right', el.scrollLeft < max - 4);
+    }
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    var active = el.querySelector('.filter__btn--active');
+    if (active && el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
+    }
+    update();
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mobile = window.matchMedia('(max-width: 767px)').matches;
+    var max = el.scrollWidth - el.clientWidth;
+
+    if (mobile && !reduce && max > 8 && el.scrollLeft < 4) {
+        var seen = false;
+        try { seen = sessionStorage.getItem('filterNudged'); } catch (e) {}
+        if (!seen) {
+            try { sessionStorage.setItem('filterNudged', '1'); } catch (e) {}
+            setTimeout(function () {
+                el.scrollTo({ left: 56, behavior: 'smooth' });
+                setTimeout(function () {
+                    el.scrollTo({ left: 0, behavior: 'smooth' });
+                }, 650);
+            }, 900);
+        }
+    }
+})();
 </script>
 
 {% endblock %}

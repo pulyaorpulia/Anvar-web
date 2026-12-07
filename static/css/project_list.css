@@ -5,8 +5,10 @@
 }
 
 .filter__inner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
 }
 
@@ -118,21 +120,30 @@
     transform: rotate(90deg);
 }
 
-/* Logotip: chiziq chiziladi, nuqtalar kattalashadi */
+/* Logotip: qalam uchi chiziq chizadi */
 .ic__draw {
     stroke-dasharray: 100;
 }
-.filter__btn:hover .ic__draw {
-    animation: icDraw 0.7s ease;
-}
-.ic .ic__pt {
-    fill: var(--gold);
+.ic .ic__sw {
     stroke: var(--gold);
-    transition: transform 0.3s ease;
 }
-.filter__btn:hover .ic__pt,
-.filter__btn--active .ic__pt {
-    transform: scale(1.4);
+.ic .ic__nib {
+    transform-origin: 50% 100%;
+}
+.filter__btn:hover .ic__draw {
+    animation: icDraw 0.8s ease;
+}
+.filter__btn:hover .ic__nib {
+    animation: icNib 0.8s ease;
+}
+.filter__btn--active .ic__nib {
+    transform: rotate(-8deg);
+}
+
+@keyframes icNib {
+    0%   { transform: translateX(-7px) rotate(-12deg); }
+    85%  { transform: translateX(7px) rotate(-12deg); }
+    100% { transform: none; }
 }
 
 /* Brending: ranglar ochiladi */
@@ -199,19 +210,25 @@
 /* Telefon: bir qatorda suriladigan tugmalar */
 @media (max-width: 767px) {
     .filter__inner {
+        --fl: 0px;
+        --fr: 0px;
+        justify-content: flex-start;
         flex-wrap: nowrap;
         overflow-x: auto;
-        margin: 0 -16px;
-        padding: 8px 16px 10px;
-        scroll-snap-type: x proximity;
+        margin: 0 -5vw;
+        padding: 8px 5vw 10px;
         scrollbar-width: none;
+        overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
     }
     .filter__inner::-webkit-scrollbar {
         display: none;
     }
+    .filter__inner.can-left  { --fl: 36px; }
+    .filter__inner.can-right { --fr: 56px; }
+
     .filter__btn {
         min-height: 44px;
         padding: 0 18px 0 12px;
