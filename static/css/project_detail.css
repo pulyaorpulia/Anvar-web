@@ -216,7 +216,7 @@
 .detail-gallery__grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 0;
     margin-top: 3rem;
 }
 
