@@ -10,7 +10,7 @@
 }
 
 .navbar--hidden {
-    transform: translateY(-130%);
+    transform: transform: none;
 }
 
 .navbar--scrolled {
@@ -713,5 +713,11 @@ body.menu-open .navbar__progress-wrap {
         animation: none !important;
         transition-duration: 0.01ms !important;
         transition-delay: 0s !important;
+    }
+}
+
+@media (min-width: 861px) {
+    .navbar--hidden {
+        transform: none;
     }
 }
