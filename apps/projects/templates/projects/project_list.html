@@ -143,11 +143,17 @@
 (function () {
     var el = document.querySelector('.filter__inner');
     if (!el) return;
+    var section = el.closest('.filter');
+    var KEY = 'filterHint';
+
+    function getN() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
+    function setN(n) { try { localStorage.setItem(KEY, n); } catch (e) {} }
 
     function update() {
         var max = el.scrollWidth - el.clientWidth;
         el.classList.toggle('can-left', el.scrollLeft > 4);
         el.classList.toggle('can-right', el.scrollLeft < max - 4);
+        section.classList.toggle('has-more', el.scrollLeft < max - 4);
     }
     el.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -158,22 +164,20 @@
     }
     update();
 
+    el.addEventListener('touchstart', function () { setN(99); }, { passive: true });
+
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var mobile = window.matchMedia('(max-width: 767px)').matches;
     var max = el.scrollWidth - el.clientWidth;
 
-    if (mobile && !reduce && max > 8 && el.scrollLeft < 4) {
-        var seen = false;
-        try { seen = sessionStorage.getItem('filterNudged'); } catch (e) {}
-        if (!seen) {
-            try { sessionStorage.setItem('filterNudged', '1'); } catch (e) {}
+    if (mobile && !reduce && max > 8 && el.scrollLeft < 4 && getN() < 3) {
+        setN(getN() + 1);
+        setTimeout(function () {
+            el.scrollTo({ left: 90, behavior: 'smooth' });
             setTimeout(function () {
-                el.scrollTo({ left: 56, behavior: 'smooth' });
-                setTimeout(function () {
-                    el.scrollTo({ left: 0, behavior: 'smooth' });
-                }, 650);
-            }, 900);
-        }
+                el.scrollTo({ left: 0, behavior: 'smooth' });
+            }, 750);
+        }, 800);
     }
 })();
 </script>

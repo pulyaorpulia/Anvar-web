@@ -383,3 +383,44 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 767px) {
+    .filter .container {
+        position: relative;
+    }
+
+    .filter .container::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(-5vw + 6px);
+        width: 30px;
+        height: 30px;
+        margin-top: -15px;
+        border-radius: 50%;
+        background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A2120' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat;
+        border: 1px solid var(--gold);
+        box-shadow: 0 4px 12px rgba(26, 33, 32, 0.18);
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .filter.has-more .container::after {
+        opacity: 1;
+        transform: none;
+        animation: filterHint 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes filterHint {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: -5px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter.has-more .container::after {
+        animation: none;
+    }
+}
