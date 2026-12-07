@@ -1,28 +1,98 @@
 {% load static %}
 <header class="navbar" id="navbar">
-    <div class="container navbar__inner">
+    <div class="container">
+        <div class="navbar__bar">
 
-        <a href="{% url 'home' %}" class="navbar__logo">
-            {% if settings.logo %}
-            <img src="{{ settings.logo.url }}" alt="Anvar Studio" class="navbar__logo-img">
-            {% endif %}
-            <span class="navbar__logo-text">
-                <!--Anvar--><span class="navbar__logo-dot"><!--Zaripov--></span>
-            </span>
-        </a>
+            <a href="{% url 'home' %}" class="navbar__logo" aria-label="Bosh sahifa">
+                {% if settings.logo %}
+                <img src="{{ settings.logo.url }}" alt="Anvar Studio" class="navbar__logo-img">
+                {% endif %}
+                <span class="navbar__logo-text">
+                    <!--Anvar--><span class="navbar__logo-dot"><!--Zaripov--></span>
+                </span>
+            </a>
 
-        <nav class="navbar__nav" id="navMenu">
-            <a href="{% url 'home' %}" class="navbar__link {% if request.resolver_match.url_name == 'home' %}navbar__link--active{% endif %}" data-magnetic="0.2">Bosh sahifa</a>
-            <a href="{% url 'project_list' %}" class="navbar__link {% if request.resolver_match.url_name == 'project_list' %}navbar__link--active{% endif %}" data-magnetic="0.2">Loyihalar</a>
-            <a href="{% url 'about' %}" class="navbar__link {% if request.resolver_match.url_name == 'about' %}navbar__link--active{% endif %}" data-magnetic="0.2">Haqimda</a>
-            <a href="{% url 'contact' %}" class="navbar__link btn btn--gold" data-magnetic="0.2">Bog'lanish</a>
-        </nav>
+            <nav class="navbar__nav" id="navMenu" aria-label="Asosiy menyu">
+                <span class="navbar__indicator" aria-hidden="true"></span>
+                <a href="{% url 'home' %}"
+                   class="navbar__link {% if request.resolver_match.url_name == 'home' %}navbar__link--active{% endif %}">Bosh sahifa</a>
+                <a href="{% url 'project_list' %}"
+                   class="navbar__link {% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %}navbar__link--active{% endif %}">Loyihalar</a>
+                <a href="{% url 'about' %}"
+                   class="navbar__link {% if request.resolver_match.url_name == 'about' %}navbar__link--active{% endif %}">Haqimda</a>
+            </nav>
 
-        <button class="navbar__burger" id="burgerBtn" aria-label="Menyu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            <div class="navbar__right">
+                <a href="{% url 'contact' %}" class="navbar__cta" data-magnetic="0.3">
+                    <span class="navbar__cta-text">Bog'lanish</span>
+                    <span class="navbar__cta-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </a>
+                <button class="navbar__burger" id="burgerBtn" type="button"
+                        aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileMenu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
 
+            <div class="navbar__progress-wrap" aria-hidden="true">
+                <span class="navbar__progress"></span>
+            </div>
+
+        </div>
     </div>
 </header>
+
+<!-- TELEFON MENYUSI -->
+<div class="mmenu" id="mobileMenu">
+    <nav class="mmenu__list" aria-label="Mobil menyu">
+        <a href="{% url 'home' %}" class="mmenu__link {% if request.resolver_match.url_name == 'home' %}mmenu__link--active{% endif %}" style="--n:0">
+            <span class="mmenu__num">01</span>Bosh sahifa
+            <svg class="mmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="{% url 'project_list' %}" class="mmenu__link {% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %}mmenu__link--active{% endif %}" style="--n:1">
+            <span class="mmenu__num">02</span>Loyihalar
+            <svg class="mmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="{% url 'about' %}" class="mmenu__link {% if request.resolver_match.url_name == 'about' %}mmenu__link--active{% endif %}" style="--n:2">
+            <span class="mmenu__num">03</span>Haqimda
+            <svg class="mmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="{% url 'contact' %}" class="mmenu__link {% if request.resolver_match.url_name == 'contact' %}mmenu__link--active{% endif %}" style="--n:3">
+            <span class="mmenu__num">04</span>Bog'lanish
+            <svg class="mmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+    </nav>
+
+    <div class="mmenu__bottom">
+        <a href="{% url 'contact' %}" class="mmenu__cta">
+            <span>Loyiha buyurtma qilish</span>
+            <span class="navbar__cta-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+        </a>
+        <div class="mmenu__socials">
+            {% if settings.phone %}
+            <a href="tel:{{ settings.phone }}" class="mmenu__social" aria-label="Qo'ng'iroq">
+                <img src="{% static 'images/social-icons/call.svg' %}" alt="">
+            </a>
+            {% endif %}
+            {% if settings.telegram %}
+            <a href="{{ settings.telegram }}" target="_blank" rel="noopener" class="mmenu__social" aria-label="Telegram">
+                <img src="{% static 'images/social-icons/telegram.svg' %}" alt="">
+            </a>
+            {% endif %}
+            {% if settings.instagram %}
+            <a href="{{ settings.instagram }}" target="_blank" rel="noopener" class="mmenu__social" aria-label="Instagram">
+                <img src="{% static 'images/social-icons/instagram.svg' %}" alt="">
+            </a>
+            {% endif %}
+            {% if settings.email %}
+            <a href="mailto:{{ settings.email }}" class="mmenu__social" aria-label="Email">
+                <img src="{% static 'images/social-icons/mail.svg' %}" alt="">
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>

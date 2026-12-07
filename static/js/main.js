@@ -31,26 +31,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        window.addEventListener('scroll', function () {
-            if (window.scrollY > 50) {
-                navbar.classList.add('navbar--scrolled');
-            } else {
-                navbar.classList.remove('navbar--scrolled');
-            }
-        });
-    }
-
-    const burgerBtn = document.getElementById('burgerBtn');
-    const navMenu = document.getElementById('navMenu');
-    if (burgerBtn && navMenu) {
-        burgerBtn.addEventListener('click', function () {
-            burgerBtn.classList.toggle('active');
-            navMenu.classList.toggle('open');
-        });
-    }
-
     const messages = document.querySelectorAll('.message');
     messages.forEach(function (msg) {
         setTimeout(function () {
@@ -61,6 +41,107 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+
+(function () {
+    var nav = document.getElementById('navbar');
+    if (!nav) return;
+
+    var burger = document.getElementById('burgerBtn');
+    var menu = document.getElementById('mobileMenu');
+    var list = document.getElementById('navMenu');
+    var ind = list ? list.querySelector('.navbar__indicator') : null;
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+
+    /* Aylantirish: tabletka, yashirinish, o'qilish chizig'i */
+    function onScroll() {
+        var y = window.scrollY || 0;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        nav.classList.toggle('navbar--scrolled', y > 24);
+        nav.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(3) : '0');
+
+        if (!document.body.classList.contains('menu-open')) {
+            if (y > lastY + 6 && y > 240) nav.classList.add('navbar--hidden');
+            else if (y < lastY - 6 || y <= 240) nav.classList.remove('navbar--hidden');
+        }
+        lastY = y;
+        ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScroll);
+        }
+    }, { passive: true });
+    onScroll();
+
+    /* Sirpanuvchi tomchi */
+    function moveTo(el) {
+        if (!ind || !el) return;
+        var wasOn = ind.getAttribute('data-on') === '1';
+        if (!wasOn) ind.style.transition = 'none';
+        ind.style.setProperty('--x', el.offsetLeft + 'px');
+        ind.style.setProperty('--w', el.offsetWidth + 'px');
+        ind.style.opacity = '1';
+        if (!wasOn) {
+            void ind.offsetWidth;
+            ind.style.transition = '';
+            ind.setAttribute('data-on', '1');
+        }
+    }
+
+    function rest() {
+        if (!list || !ind) return;
+        var active = list.querySelector('.navbar__link--active');
+        if (active) {
+            moveTo(active);
+        } else {
+            ind.style.opacity = '0';
+            ind.removeAttribute('data-on');
+        }
+    }
+
+    if (list) {
+        list.querySelectorAll('.navbar__link').forEach(function (link) {
+            link.addEventListener('mouseenter', function () { moveTo(link); });
+            link.addEventListener('focus', function () { moveTo(link); });
+        });
+        list.addEventListener('mouseleave', rest);
+        list.addEventListener('focusout', rest);
+        rest();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(rest);
+    }
+
+    /* Telefon menyusi */
+    function setMenu(open) {
+        document.body.classList.toggle('menu-open', open);
+        burger.classList.toggle('active', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
+        menu.classList.toggle('open', open);
+        if (window.lenis) {
+            if (open) window.lenis.stop(); else window.lenis.start();
+        }
+        if (open) nav.classList.remove('navbar--hidden');
+    }
+
+    if (burger && menu) {
+        burger.addEventListener('click', function () {
+            setMenu(!menu.classList.contains('open'));
+        });
+        menu.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () { setMenu(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+        });
+    }
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 860 && menu && menu.classList.contains('open')) setMenu(false);
+        rest();
+    });
+})();
 
 // ACHIEVEMENTS ANIMATION
 function animateCount(el) {
