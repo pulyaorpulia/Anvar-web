@@ -494,4 +494,18 @@
     .handshake__right {
         animation: none !important;
     }
+
+
+.values__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+}
+
+.values__svg {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
 }
