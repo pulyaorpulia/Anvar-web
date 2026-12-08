@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Maqsad">
+  <style>
+    .tile{fill:#17211f;}
+    .ring{fill:none;stroke:#f8fff9;stroke-width:7;}
+    .ring-inner{fill:none;stroke:#f8fff9;stroke-width:5;}
+    .arrow{fill:none;stroke:#00c878;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;}
+    .target{transform-origin:110px 110px;animation:targetPulse 2.4s ease-in-out infinite;}
+    .dart{transform-origin:110px 110px;animation:dartMove 2.4s ease-in-out infinite;}
+    @keyframes targetPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+    @keyframes dartMove{0%,18%,100%{transform:translate(-7px,7px)}42%,65%{transform:translate(0,0)}80%{transform:translate(-2px,2px)}}
+    @media(prefers-reduced-motion:reduce){.target,.dart{animation:none}}
+  </style>
+  <rect class="tile" x="10" y="10" width="200" height="200" rx="48"/>
+  <g class="target">
+    <circle class="ring" cx="105" cy="115" r="43"/>
+    <circle class="ring-inner" cx="105" cy="115" r="29"/>
+    <circle cx="105" cy="115" r="13" fill="#00c878"/>
+  </g>
+  <g class="dart">
+    <path class="arrow" d="M105 115 L148 72 M134 72 H148 V86"/>
+    <path d="M139 67 L153 72 L148 86 Z" fill="#00c878"/>
+    <path d="M143 77 L151 69 M139 72 L147 64" stroke="#00c878" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
