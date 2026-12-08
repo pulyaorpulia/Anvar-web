@@ -355,3 +355,61 @@
         height: 36px;
     }
 }
+
+
+.vi--team.handshake {
+    width: 48px;
+    height: 48px;
+    overflow: visible;
+}
+
+.hand {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.hand--left {
+    animation: handshake-left 2.4s ease-in-out infinite;
+}
+
+.hand--right {
+    animation: handshake-right 2.4s ease-in-out infinite;
+}
+
+.handshake-fingers {
+    animation: handshake-squeeze 2.4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.handshake-spark {
+    transform-origin: center;
+    animation: handshake-spark 2.4s ease-in-out infinite;
+}
+
+@keyframes handshake-left {
+    0%, 100% { transform: translateX(-3px) rotate(-5deg); }
+    35%, 65% { transform: translateX(2px) rotate(2deg); }
+}
+
+@keyframes handshake-right {
+    0%, 100% { transform: translateX(3px) rotate(5deg); }
+    35%, 65% { transform: translateX(-2px) rotate(-2deg); }
+}
+
+@keyframes handshake-squeeze {
+    0%, 100% { transform: scale(1); }
+    40%, 65% { transform: scale(1.06); }
+}
+
+@keyframes handshake-spark {
+    0%, 100% { opacity: .5; transform: scale(.7); }
+    45% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hand,
+    .handshake-fingers,
+    .handshake-spark {
+        animation: none !important;
+    }
+}
