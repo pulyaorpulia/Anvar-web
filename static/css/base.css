@@ -253,7 +253,7 @@ img {
 .cta__title {
     font-family: 'Gilroy', sans-serif;
     font-size: clamp(35px, 2vw, 72px);
-    font-weight: 400;
+    font-weight: 700;
     color: var(--black);
     line-height: 1.05;
 }

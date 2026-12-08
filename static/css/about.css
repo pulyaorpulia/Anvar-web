@@ -161,20 +161,6 @@
     background: #e8e2d8;
 }
 
-.values__num {
-    display: block;
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 300;
-    color: var(--gray-lt);
-    line-height: 1;
-    margin-bottom: 1rem;
-    transition: color 0.4s ease;
-}
-
-.values__card:hover .values__num {
-    color: var(--gold);
-}
 
 .values__title {
     font-family: 'Gilroy', sans-serif;
@@ -190,6 +176,107 @@
     line-height: 1.7;
 }
 
+
+/* VALUES: animatsiyali ikonkalar */
+.values__card:hover {
+    background: #F4FBF7;
+}
+
+.values__card .values__title {
+    font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.values__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.5rem;
+    border-radius: 20px;
+    background: #D9F7E8;
+    color: var(--black);
+    transition: background-color 0.35s ease, color 0.35s ease,
+                transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.values__card:hover .values__icon {
+    background: var(--black);
+    color: var(--cream);
+    transform: translateY(-3px) rotate(-5deg);
+}
+
+.vi {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+.vi * {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.vi .vi__st   { stroke: var(--gold); }
+.vi .vi__fill { stroke: var(--gold); fill: var(--gold); }
+.vi .vi__tick { stroke-width: 1.2; opacity: 0.6; }
+.vi .vi__spark { opacity: 0; }
+.vi .vi__hand {
+    transform-box: view-box;
+    transform-origin: 12px 13.5px;
+}
+
+@keyframes viShoot  { 0% { transform: translate(9px, -9px); opacity: 0; } 30% { opacity: 1; } 60%, 100% { transform: none; opacity: 1; } }
+@keyframes viPulse  { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.16); } }
+@keyframes viPop    { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.14) rotate(-6deg); } }
+@keyframes viTw     { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 45%, 60% { transform: scale(1.15) rotate(90deg); opacity: 1; } }
+@keyframes viSpin   { to { transform: rotate(360deg); } }
+@keyframes viPress  { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(1.6px); } }
+@keyframes viMeetA  { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+@keyframes viMeetB  { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-2px); } }
+
+/* Kompyuter: karta ustiga kelganda */
+@media (hover: hover) {
+    .values__card:hover .vi__arrow { animation: viShoot 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+    .values__card:hover .vi__ring  { animation: viPulse 0.9s ease 0.5s; }
+    .values__card:hover .vi__gem   { animation: viPop 0.7s ease; }
+    .values__card:hover .vi--gem .vi__spark  { animation: viTw 1s ease 0.1s; }
+    .values__card:hover .vi__hand  { animation: viSpin 1.4s cubic-bezier(0.5, 0, 0.3, 1); }
+    .values__card:hover .vi__knob  { animation: viPress 0.5s ease; }
+    .values__card:hover .vi__pa    { animation: viMeetA 0.9s ease; }
+    .values__card:hover .vi__pb    { animation: viMeetB 0.9s ease; }
+    .values__card:hover .vi--team .vi__spark { animation: viTw 1s ease 0.35s; }
+}
+
+/* Telefon va planshet: o'zi takrorlanib turadi */
+@media (hover: none) {
+    .vi__arrow { animation: viShoot 3.6s ease-in-out infinite; }
+    .vi__ring  { animation: viPulse 3.6s ease-in-out infinite; }
+    .vi__gem   { animation: viPop 3.4s ease-in-out infinite; }
+    .vi--gem .vi__spark { animation: viTw 3.4s ease-in-out infinite; }
+    .vi__hand  { animation: viSpin 4s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+    .vi__knob  { animation: viPress 4s ease infinite; }
+    .vi__pa    { animation: viMeetA 3s ease-in-out infinite; }
+    .vi__pb    { animation: viMeetB 3s ease-in-out infinite; }
+    .vi--team .vi__spark { animation: viTw 3s ease-in-out infinite; }
+
+    .values__card:nth-child(even) .vi * { animation-delay: -1.2s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .values__icon,
+    .vi,
+    .vi * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .story__inner {
@@ -203,6 +290,30 @@
 
     .values__grid {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .values__grid {
+        gap: 12px;
+        border: none;
+        margin-top: 2rem;
+    }
+    .values__card,
+    .values__card:last-child {
+        padding: 1.5rem 1.25rem;
+        border: 1px solid var(--gray-lt);
+        border-radius: 22px;
+    }
+    .values__icon {
+        width: 54px;
+        height: 54px;
+        margin-bottom: 1.1rem;
+        border-radius: 17px;
+    }
+    .vi {
+        width: 28px;
+        height: 28px;
     }
 }
 
