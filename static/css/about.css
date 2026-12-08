@@ -230,6 +230,16 @@
     transform-origin: 12px 13.5px;
 }
 
+.vi .vi__hand {
+    transform-box: view-box;
+    transform-origin: 12px 13.5px;
+}
+
+/* Hamkorlik ikonkasi: ingichkaroq chiziq */
+.vi--team .vi__hs {
+    stroke-width: 1.4;
+}
+
 @keyframes viShoot  { 0% { transform: translate(9px, -9px); opacity: 0; } 30% { opacity: 1; } 60%, 100% { transform: none; opacity: 1; } }
 @keyframes viPulse  { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.16); } }
 @keyframes viPop    { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.14) rotate(-6deg); } }
