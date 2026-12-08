@@ -41,7 +41,7 @@ class Project(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     duration = models.PositiveIntegerField(
         "Muddat (kun)",
-        default=1,
+        blank=False,
         help_text="Nechi kunda tayyor bo'lgan bqn"
     )
 
