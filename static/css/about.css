@@ -504,8 +504,11 @@
     height: 64px;
 }
 
-.values__svg {
-    width: 30px;
-    height: 30px;
+.values__icon img.values__svg {
+    width: 30px !important;
+    height: 30px !important;
+    max-width: 30px;
+    max-height: 30px;
     object-fit: contain;
+    display: block;
 }
