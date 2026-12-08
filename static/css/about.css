@@ -413,3 +413,85 @@
         animation: none !important;
     }
 }
+
+
+
+.handshake {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.handshake svg {
+    width: 42px;
+    height: 42px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.handshake__left {
+    transform-origin: 32px 32px;
+    animation: handshakeLeft 1.4s ease-in-out infinite;
+}
+
+.handshake__right {
+    transform-origin: 32px 32px;
+    animation: handshakeRight 1.4s ease-in-out infinite;
+}
+
+.handshake__thumb {
+    animation: handshakeSqueeze 1.4s ease-in-out infinite;
+}
+
+.handshake__detail {
+    opacity: 0;
+    animation: handshakeDetail 1.4s ease-in-out infinite;
+}
+
+@keyframes handshakeLeft {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0);
+    }
+    35%, 65% {
+        transform: translate(3px, 2px) rotate(5deg);
+    }
+}
+
+@keyframes handshakeRight {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0);
+    }
+    35%, 65% {
+        transform: translate(-3px, 2px) rotate(-5deg);
+    }
+}
+
+@keyframes handshakeSqueeze {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(2px);
+    }
+}
+
+@keyframes handshakeDetail {
+    35%, 65% {
+        opacity: 1;
+    }
+    0%, 100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .handshake *,
+    .handshake__left,
+    .handshake__right {
+        animation: none !important;
+    }
+}
