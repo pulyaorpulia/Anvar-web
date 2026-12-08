@@ -288,6 +288,7 @@
     align-items: center;
     justify-content: center;
     transition: background 0.4s ease;
+    border-radius: 0;
 }
 
 .project-card:hover .project-card__overlay {
