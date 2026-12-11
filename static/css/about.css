@@ -505,3 +505,40 @@
     .values__icon { transition: none; }
     .values__card:hover .values__icon { transform: none; }
 }
+
+.service__icon-wrap {
+    font-size: 25px;
+    color: var(--gold);
+    opacity: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.service__icon-wrap {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.service__icon-wrap img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.service__icon-wrap img.service__icon-img--lg {
+    width: 58px;
+    height: 58px;
+}
+
+.service__row:hover .service__icon-wrap {
+    opacity: 1;
+    transform: rotate(45deg);
+}
+
+.service__icon-wrap img.service__icon-img--lg {
+    width: 58px;
+    height: 58px;
+}
