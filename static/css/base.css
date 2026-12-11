@@ -259,10 +259,13 @@ img {
 }
 
 .cta__title em {
-    font-family: 'Gilroy', sans-serif;
+    font-family: 'Autography', cursive;
     font-size: inherit;
     font-style: normal;
     color: var(--gold);
+    font-weight: 100;
+    color: var(--gold);
+    font-size: 1.0em;
 }
 
 .cta__actions {
