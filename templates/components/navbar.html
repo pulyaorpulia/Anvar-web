@@ -56,54 +56,63 @@
 
         <a href="{% url 'home' %}" style="--n:0"
            class="mmenu__tile mmenu__tile--home {% if request.resolver_match.url_name == 'home' %}mmenu__tile--active{% endif %}">
-            <span class="mmenu__top">
-                <span class="mmenu__num">01</span>
-                <span class="mmenu__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </span>
-            <svg class="mmenu__ic" viewBox="0 0 64 64" aria-hidden="true">
-                <circle class="mi-smoke" cx="45" cy="10" r="3.5" fill="#1A2120"/>
-                <rect class="mi-st" x="41" y="15" width="8" height="12" fill="#FFD66B"/>
-                <path class="mi-st" fill="#FDFFF8" d="M9 31L32 12l23 19v21a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/>
-                <rect class="mi-st mi-door" x="26" y="37" width="12" height="18" rx="2" fill="#00C663"/>
-                <path class="mi-st" d="M5 32L32 9l27 23"/>
-            </svg>
+            <svg class="mmenu__ic" viewBox="0 0 64 64" fill="none" stroke="#1A2120" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="mx-fill" d="M14 52V30L32 14l18 16v22z" fill="#FDFFF8" stroke="none"/>
+    <rect class="mx-door" x="27" y="37" width="10" height="15" rx="1.5" fill="#00C663"/>
+    <path class="mx-draw" pathLength="100" d="M14 52V30L32 14l18 16v22z"/>
+    <path class="mx-hd" d="M20 14H44" stroke="#00C663" stroke-width="1.8"/>
+    <circle class="mx-hd" cx="20" cy="14" r="2.4" fill="#FDFFF8" stroke="#00C663" stroke-width="1.8"/>
+    <circle class="mx-hd" cx="44" cy="14" r="2.4" fill="#FDFFF8" stroke="#00C663" stroke-width="1.8"/>
+    <rect class="mx-an" style="--d:0s"   x="11.5" y="49.5" width="5" height="5" fill="#FDFFF8" stroke-width="1.6"/>
+    <rect class="mx-an" style="--d:.1s"  x="11.5" y="27.5" width="5" height="5" fill="#FDFFF8" stroke-width="1.6"/>
+    <rect class="mx-an" style="--d:.2s"  x="29.5" y="11.5" width="5" height="5" fill="#00C663" stroke-width="1.6"/>
+    <rect class="mx-an" style="--d:.3s"  x="47.5" y="27.5" width="5" height="5" fill="#FDFFF8" stroke-width="1.6"/>
+    <rect class="mx-an" style="--d:.4s"  x="47.5" y="49.5" width="5" height="5" fill="#FDFFF8" stroke-width="1.6"/>
+</svg>
             <span class="mmenu__name">Bosh sahifa</span>
         </a>
 
         <a href="{% url 'project_list' %}" style="--n:1"
            class="mmenu__tile mmenu__tile--work {% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %}mmenu__tile--active{% endif %}">
-            <span class="mmenu__top">
-                <span class="mmenu__num">02</span>
-                <span class="mmenu__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </span>
-            <svg class="mmenu__ic" viewBox="0 0 64 64" aria-hidden="true">
-                <rect class="mi-st mi-c1" x="17" y="12" width="30" height="40" rx="4" fill="#FF8FD0"/>
-                <rect class="mi-st mi-c3" x="17" y="12" width="30" height="40" rx="4" fill="#B8F5D6"/>
-                <g class="mi-c2">
-                    <rect class="mi-st" x="17" y="12" width="30" height="40" rx="4" fill="#FDFFF8"/>
-                    <circle cx="32" cy="27" r="6" fill="#00C663" stroke="#1A2120" stroke-width="2.5"/>
-                    <path class="mi-st" d="M24 42h16M27 47h10"/>
-                </g>
-            </svg>
+            <svg class="mmenu__ic" viewBox="0 0 64 64" fill="none" stroke="#1A2120" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect class="mx-bl" transform="rotate(-9 32 52)" x="17" y="14" width="30" height="38" rx="3" fill="#8ED1FC"/>
+    <rect class="mx-br" transform="rotate(9 32 52)" x="17" y="14" width="30" height="38" rx="3" fill="#00C663"/>
+    <g class="mx-front">
+        <rect x="17" y="14" width="30" height="38" rx="3" fill="#FDFFF8"/>
+        <circle cx="27" cy="26" r="4.5" fill="#00C663" stroke-width="2"/>
+        <rect x="34" y="22" width="9" height="9" rx="2" fill="#FFD66B" stroke-width="2"/>
+        <path d="M23 38h18M23 43h11" stroke-width="2"/>
+    </g>
+    <g class="mx-sel" stroke="#3D4DFF" stroke-width="1.5">
+        <rect x="14" y="11" width="36" height="44" stroke-dasharray="3 3"/>
+        <rect x="12" y="9" width="4" height="4" fill="#FDFFF8"/>
+        <rect x="48" y="9" width="4" height="4" fill="#FDFFF8"/>
+        <rect x="12" y="53" width="4" height="4" fill="#FDFFF8"/>
+        <rect x="48" y="53" width="4" height="4" fill="#FDFFF8"/>
+    </g>
+    <path class="mx-cursor" d="M50 44v14l4-3.5 3 6.5 3-1.5-3-6.5h5.5z" fill="#1A2120" stroke="#FDFFF8" stroke-width="1.6"/>
+</svg>
             <span class="mmenu__name">Loyihalar</span>
         </a>
 
         <a href="{% url 'about' %}" style="--n:2"
            class="mmenu__tile mmenu__tile--about {% if request.resolver_match.url_name == 'about' %}mmenu__tile--active{% endif %}">
-            <span class="mmenu__top">
-                <span class="mmenu__num">03</span>
-                <span class="mmenu__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </span>
-            <svg class="mmenu__ic" viewBox="0 0 64 64" aria-hidden="true">
-                <path class="mi-st" fill="#00C663" d="M12 56c0-11 9-17 20-17s20 6 20 17z"/>
-                <g class="mi-bob">
-                    <circle class="mi-st" cx="32" cy="25" r="11" fill="#FDFFF8"/>
-                    <circle cx="28" cy="25" r="1.8" fill="#1A2120"/>
-                    <circle cx="36" cy="25" r="1.8" fill="#1A2120"/>
-                    <path class="mi-st" d="M28 30q4 3.5 8 0"/>
-                </g>
-                <path class="mi-spark" fill="#1A2120" d="M53 8q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z"/>
-            </svg>
+            <svg class="mmenu__ic" viewBox="0 0 64 64" fill="none" stroke="#1A2120" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g transform="rotate(-5 32 32)">
+        <g class="mx-card">
+            <rect x="8" y="16" width="48" height="32" rx="5" fill="#FDFFF8"/>
+            <circle cx="22" cy="32" r="9" fill="#8ED1FC" stroke-width="2"/>
+            <circle cx="22" cy="29" r="3" fill="#FDFFF8" stroke-width="2"/>
+            <path d="M17 39c1.2-3.2 3.2-4.5 5-4.5s3.8 1.3 5 4.5" stroke-width="2"/>
+            <circle class="mx-ring" cx="22" cy="32" r="12.5" stroke="#00C663" stroke-width="1.6" stroke-dasharray="2 4"/>
+            <path class="mx-ln" style="--d:0s"  d="M37 27h12"/>
+            <path class="mx-ln" style="--d:.2s" d="M37 33h9"  stroke="#9AA5A2" stroke-width="2"/>
+            <path class="mx-ln" style="--d:.4s" d="M37 38h11" stroke="#9AA5A2" stroke-width="2"/>
+            <path class="mx-ln" style="--d:.6s" d="M37 43h5"  stroke="#00C663"/>
+        </g>
+    </g>
+    <path class="mx-sp" d="M54 4q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#3D4DFF" stroke="none"/>
+</svg>
             <span class="mmenu__name">Haqimda</span>
         </a>
 

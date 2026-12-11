@@ -59,20 +59,19 @@
         </button>
 
         <div class="aichat__window" id="aichatWindow" hidden>
-            <div class="aichat__head">
-                <div>
-                    <strong>Aanick AI</strong>
-                    <span>Dizayn yordamchisi</span>
-                </div>
-                <button class="aichat__close" id="aichatClose" aria-label="Yopish">✕</button>
-            </div>
-            <div class="aichat__messages" id="aichatMessages"></div>
-            <div class="aichat__messages" id="aichatMessages" data-lenis-prevent></div>
-            <form class="aichat__form" id="aichatForm">
-                <input type="text" id="aichatInput" placeholder="Savolingizni yozing..." maxlength="500" autocomplete="off">
-                <button type="submit" aria-label="Yuborish">→</button>
-            </form>
+    <div class="aichat__head">
+        <div>
+            <strong>Aanick AI</strong>
+            <span>Dizayn yordamchisi</span>
         </div>
+        <button class="aichat__close" id="aichatClose" aria-label="Yopish">✕</button>
+    </div>
+    <div class="aichat__messages" id="aichatMessages" data-lenis-prevent></div>
+    <form class="aichat__form" id="aichatForm">
+        <input type="text" id="aichatInput" placeholder="Savolingizni yozing..." maxlength="500" autocomplete="off">
+        <button type="submit" aria-label="Yuborish">→</button>
+    </form>
+</div>
     </div>
     <script src="{% static 'js/chat.js' %}" defer></script>
 

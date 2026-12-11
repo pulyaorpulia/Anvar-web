@@ -435,7 +435,7 @@
     .detail-gallery__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-rows: 140px;
-        gap: 8px;
+        gap: 0px;
         margin-top: 1.5rem;
     }
 
