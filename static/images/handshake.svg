@@ -1,99 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="220" height="220">
-  <style>
-    /* Chap tomon harakati: o'ngga yaqinlashadi va biroz ko'tariladi */
-    .left-side {
-      transform-origin: 80px 210px;
-      animation: leftMeet 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-    }
-
-    /* O'ng tomon harakati: chapga yaqinlashadi va qo'lni tutadi */
-    .right-side {
-      transform-origin: 432px 210px;
-      animation: rightMeet 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-    }
-
-    /* Qo'llar tutashgandan keyingi umumiy yumshoq siqish pulsi */
-    .clasp-pulse {
-      transform-origin: 256px 260px;
-      animation: claspBounce 2.6s ease-in-out infinite;
-    }
-
-    @keyframes leftMeet {
-      0%, 100% {
-        transform: translateX(-14px) rotate(-4deg);
-      }
-      25% {
-        transform: translateX(4px) rotate(2deg);
-      }
-      45% {
-        transform: translateX(0px) rotate(-2deg);
-      }
-      65% {
-        transform: translateX(2px) rotate(1deg);
-      }
-      85% {
-        transform: translateX(-14px) rotate(-4deg);
-      }
-    }
-
-    @keyframes rightMeet {
-      0%, 100% {
-        transform: translateX(14px) rotate(4deg);
-      }
-      25% {
-        transform: translateX(-4px) rotate(-2deg);
-      }
-      45% {
-        transform: translateX(0px) rotate(2deg);
-      }
-      65% {
-        transform: translateX(-2px) rotate(-1deg);
-      }
-      85% {
-        transform: translateX(14px) rotate(4deg);
-      }
-    }
-
-    @keyframes claspBounce {
-      0%, 20%, 85%, 100% {
-        transform: translateY(0px) scale(1);
-      }
-      35% {
-        transform: translateY(-7px) scale(1.02);
-      }
-      50% {
-        transform: translateY(5px) scale(0.99);
-      }
-      65% {
-        transform: translateY(-3px) scale(1.01);
-      }
-    }
-  </style>
-
-  <g class="clasp-pulse">
-    
-    <g class="left-side">
-      
-      <path d="M98 152 L224 152 L368 286 
-               C380 298 380 316 368 328 C356 340 338 340 326 328 L294 298
-               L334 336 C346 348 346 366 334 378 C322 390 304 390 292 378 L260 348
-               L296 382 C308 394 308 412 296 424 C284 436 266 436 254 424 L224 396
-               L252 422 C264 434 264 450 252 460 C240 470 222 470 210 458 L112 364
-               C94 346 86 322 88 296 Z" fill="#fcfdf7" stroke="#000000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
-
-      
-      <path d="M16 112 L112 122 L88 296 L16 286 Z" fill="#000000" stroke="#000000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
-    </g>
-
-    
-    <g class="right-side">
-      
-      <path d="M412 152 L328 152 C296 128 246 124 214 152 L174 190 
-               C160 204 162 226 178 238 C194 250 216 246 230 232 L258 204 
-               L372 308 L422 262 Z" fill="#1eb558" stroke="#000000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
-
-      
-      <path d="M496 112 L400 122 L424 296 L496 286 Z" fill="#1eb558" stroke="#000000" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" />
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<style>
+ .line{stroke:#173D34;stroke-width:2.55;stroke-linecap:round;stroke-linejoin:round}
+ .gold{stroke:#C59A45;stroke-width:2.55;stroke-linecap:round;stroke-linejoin:round}
+ .left{transform-origin:22px 32px;animation:left 2.8s ease-in-out infinite}
+ .right{transform-origin:42px 32px;animation:right 2.8s ease-in-out infinite}
+ .clasp{transform-origin:32px 34px;animation:clasp 2.8s ease-in-out infinite}
+ .spark{transform-origin:49px 13px;animation:spark 2.8s ease-in-out infinite}
+ @keyframes left{0%,100%{transform:translateX(-1px) rotate(-1deg)}40%,65%{transform:translateX(1.5px) rotate(2deg)}}
+ @keyframes right{0%,100%{transform:translateX(1px) rotate(1deg)}40%,65%{transform:translateX(-1.5px) rotate(-2deg)}}
+ @keyframes clasp{0%,100%{transform:scale(1)}45%,65%{transform:scale(1.055)}}
+ @keyframes spark{0%,100%,35%{opacity:0;transform:scale(.55) rotate(0)}50%,72%{opacity:1;transform:scale(1) rotate(45deg)}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path class="line left" d="m7 27 10-10 10 2 8 8-8 9-5-3-5 5-10-11Z"/>
+<path class="line right" d="m57 27-10-10-10 2-8 8 8 9 5-3 5 5 10-11Z"/>
+<g class="clasp"><path class="gold" d="m22 31 7-7a4 4 0 0 1 6 0l7 7-8 9a3 3 0 0 1-5 0l-7-9Z"/>
+<path class="line" d="m27 31 5 5m0-9 7 7m-12-1 4 4"/></g>
+<path class="gold spark" d="M50 7v5m-2.5-2.5h5"/>
+<path class="line" d="m7 27-3 3 11 12 4-4M57 27l3 3-11 12-4-4"/>
 </svg>

@@ -189,15 +189,16 @@
 .values__icon {
     display: grid;
     place-items: center;
+    flex: 0 0 64px;
     width: 64px;
     height: 64px;
     margin-bottom: 1.5rem;
     border-radius: 20px;
     background: #D9F7E8;
     color: var(--black);
-    transition: background-color 0.35s ease, color 0.35s ease,
-                transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+    transition: background-color .35s ease, transform .4s cubic-bezier(.3,1.5,.5,1);
 }
+
 
 .values__card:hover .values__icon {
     background: var(--black);
@@ -289,12 +290,13 @@
     .values__card:nth-child(even) .vi * { animation-delay: -1.2s; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .values__icon,
-    .vi,
-    .vi * {
-        animation: none !important;
-        transition: none !important;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .values__card:hover .values__icon {
+        background: var(--black);
+        transform: translateY(-3px);
+    }
+    .values__card:hover .values__svg {
+        filter: brightness(0) invert(1);
     }
 }
 
@@ -328,14 +330,15 @@
         border-radius: 22px;
     }
     .values__icon {
-        width: 54px;
-        height: 54px;
-        margin-bottom: 1.1rem;
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 1rem;
         border-radius: 17px;
     }
-    .vi {
-        width: 28px;
-        height: 28px;
+    .values__icon img.values__svg {
+        width: 32px;
+        height: 32px;
     }
 }
 
@@ -346,13 +349,6 @@
 
     .values__grid {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 768px) {
-    .values__icon .vi--team {
-        width: 36px;
-        height: 36px;
     }
 }
 
@@ -488,27 +484,24 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .handshake *,
-    .handshake__left,
-    .handshake__right {
-        animation: none !important;
-    }
 
-
-.values__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-}
 
 .values__icon img.values__svg {
-    width: 30px !important;
-    height: 30px !important;
-    max-width: 30px;
-    max-height: 30px;
-    object-fit: contain;
     display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+@media (max-width: 480px) {
+    .values__icon {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .values__icon { transition: none; }
+    .values__card:hover .values__icon { transform: none; }
 }

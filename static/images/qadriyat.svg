@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Qadriyat">
-  <style>
-    .tile{fill:#d8f7e9;}
-    .diamond{transform-origin:110px 110px;animation:diamondFloat 2.8s ease-in-out infinite;}
-    .shine{transform-origin:110px 110px;animation:shine 2.8s ease-in-out infinite;}
-    @keyframes diamondFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-    @keyframes shine{0%,100%{opacity:.35}50%{opacity:1}}
-    @media(prefers-reduced-motion:reduce){.diamond,.shine{animation:none}}
-  </style>
-  <rect class="tile" x="10" y="10" width="200" height="200" rx="48"/>
-  <g class="diamond" stroke="#17211f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M61 91 L83 65 H137 L159 91 L110 151 Z" fill="none"/>
-    <path d="M83 65 L96 91 L110 151 L124 91 L137 65 Z" fill="#00c878" stroke="none"/>
-    <path d="M61 91 H159 M83 65 L96 91 L110 151 L124 91 L137 65" fill="none"/>
-  </g>
-  <g class="shine" fill="none" stroke="#00c878" stroke-width="5" stroke-linecap="round">
-    <path d="M171 55 V69 M164 62 H178"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<style>
+ .line{stroke:#173D34;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ .gold{stroke:#C59A45;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ .shield{transform-origin:32px 32px;animation:shield 3.2s ease-in-out infinite}
+ .check{stroke-dasharray:22;stroke-dashoffset:22;animation:check 3.2s ease-in-out infinite}
+ .shine{transform-origin:48px 15px;animation:shine 3.2s ease-in-out infinite}
+ @keyframes shield{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+ @keyframes check{0%,18%{stroke-dashoffset:22}48%,78%,100%{stroke-dashoffset:0}}
+ @keyframes shine{0%,55%,100%{opacity:0;transform:scale(.6) rotate(0)}70%,85%{opacity:1;transform:scale(1) rotate(45deg)}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}.check{stroke-dashoffset:0}}
+</style>
+<g class="shield"><path class="line" d="M32 7 49 14v14c0 12-7.3 21.1-17 27-9.7-5.9-17-15-17-27V14L32 7Z"/>
+<path class="gold check" d="m23 31 6 6 13-14"/></g>
+<path class="gold shine" d="M51 8v5m-2.5-2.5h5"/>
 </svg>

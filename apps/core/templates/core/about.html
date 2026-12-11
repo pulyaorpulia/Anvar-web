@@ -62,61 +62,106 @@
 {% endif %}
 
 
+```django
 <!-- VALUES -->
 <section class="values">
     <div class="container">
+
+        <!-- Section Header -->
         <div class="section-header">
             <span class="label">Bizning yondashuv</span>
-            <h2 class="section-title values__title">Qadriyatlarimiz</h2>
+            <h2 class="section-title values__title">
+                Qadriyatlarimiz
+            </h2>
         </div>
 
+        <!-- Values Grid -->
         <div class="values__grid">
 
+            <!-- Strategiya -->
             <div class="values__card">
                 <span class="values__icon">
-                    <img src="{% static 'images/maqsad.svg' %}"
-                     class="values__svg" alt="Maqsad">
+                    <img
+                        src="{% static 'images/maqsad.svg' %}"
+                        class="values__svg"
+                        alt="Strategiya"
+                        loading="lazy"
+                    >
                 </span>
-                <h3 class="values__title">Strategiya</h3>
-                <p class="values__desc">Har bir loyiha tadqiqotdan boshlanadi. Bozor, raqobat, maqsadli auditoriya — barchasini tahlil qilamiz.</p>
+
+                <h3 class="values__card-title">Strategiya</h3>
+
+                <p class="values__desc">
+                    Har bir loyiha tadqiqotdan boshlanadi.
+                    Bozor, raqobat, maqsadli auditoriya —
+                    barchasini tahlil qilamiz.
+                </p>
             </div>
 
+            <!-- Sifat -->
             <div class="values__card">
                 <span class="values__icon">
-                    <img src="{% static 'images/qadriyat.svg' %}"
-                     class="values__svg" alt="Sifat">
+                    <img
+                        src="{% static 'images/qadriyat.svg' %}"
+                        class="values__svg"
+                        alt="Sifat"
+                        loading="lazy"
+                    >
                 </span>
-                <h3 class="values__title">Sifat</h3>
-                <p class="values__desc">Har bir detalga e'tibor, har bir chiziqda aniqlik, har bir rangda uyg'unlik va har bir loyihada mukammallikka intilish.</p>
+
+                <h3 class="values__card-title">Sifat</h3>
+
+                <p class="values__desc">
+                    Har bir detalga e'tibor, har bir chiziqda
+                    aniqlik, har bir rangda uyg'unlik va har
+                    bir loyihada mukammallikka intilish.
+                </p>
             </div>
 
+            <!-- Muddat -->
             <div class="values__card">
                 <span class="values__icon">
-                    <img src="{% static 'images/vaqt.svg' %}"
-                     class="values__svg" alt="Vaqt">
+                    <img
+                        src="{% static 'images/vaqt.svg' %}"
+                        class="values__svg"
+                        alt="Muddat"
+                        loading="lazy"
+                    >
                 </span>
-                <h3 class="values__title">Muddat</h3>
-                <p class="values__desc">Kelishilgan muddatda topshiramiz. Chunki vaqt siz va biz uchun qimmatli resurs. Mas'uliyat esa ishonch mezonidir.</p>
+
+                <h3 class="values__card-title">Muddat</h3>
+
+                <p class="values__desc">
+                    Kelishilgan muddatda topshiramiz.
+                    Chunki vaqt siz va biz uchun qimmatli
+                    resurs. Mas'uliyat esa ishonch mezonidir.
+                </p>
             </div>
 
+            <!-- Hamkorlik -->
             <div class="values__card">
-    <span class="values__icon">
-        <img src="{% static 'images/handshake.svg' %}"
-             alt="Hamkorlik"
-             class="values__svg">
-    </span>
+                <span class="values__icon">
+                    <img
+                        src="{% static 'images/handshake.svg' %}"
+                        class="values__svg"
+                        alt="Hamkorlik"
+                        loading="lazy"
+                    >
+                </span>
 
-    <h3 class="values__title">Hamkorlik</h3>
+                <h3 class="values__card-title">Hamkorlik</h3>
 
-    <p class="values__desc">
-        G'oyalarni birlashtirgan holda kutilgan natijaga erishamiz.
-        Sizning qarashlaringiz va bizning yondashuv asosida.
-    </p>
-</div>
+                <p class="values__desc">
+                    G'oyalarni birlashtirgan holda kutilgan
+                    natijaga erishamiz. Sizning qarashlaringiz
+                    va bizning yondashuvimiz asosida.
+                </p>
+            </div>
 
         </div>
     </div>
 </section>
+```
 
 <!-- CTA -->
 <section class="cta">
